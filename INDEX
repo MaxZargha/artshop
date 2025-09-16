@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Selling | ArtGallery</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <style>
+      .dropzone {
+        border: 2px dashed #6C63FF;
+        border-radius: 0.5rem;
+        transition: all 0.3s ease;
+      }
+      .dropzone-active {
+        border-color: #FF6584;
+        background-color: rgba(108, 99, 255, 0.1);
+      }
+      .gradient-text {
+        background: linear-gradient(45deg, #6C63FF, #FF6584);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+  <!-- Navigation -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <a href="index.html" class="text-2xl font-bold gradient-text">ArtGallery</a>
+      <div class="hidden md:flex space-x-8">
+        <a href="index.html" class="text-dark hover:text-primary transition">Home</a>
+        <a href="index.html#gallery" class="text-dark hover:text-primary transition">Gallery</a>
+        <a href="sell.html" class="text-dark hover:text-primary transition">Sell Art</a>
+        <a href="index.html#about" class="text-dark hover:text-primary transition">About</a>
+        <a href="index.html#contact" class="text-dark hover:text-primary transition">Contact</a>
+      </div>
+      <div class="flex items-center space-x-4">
+        <a href="#" class="p-2 rounded-full hover:bg-gray-100">
+          <i data-feather="shopping-cart"></i>
+        </a>
+        <a href="#" class="p-2 rounded-full hover:bg-gray-100">
+          <i data-feather="user"></i>
+        </a>
+        <button class="md:hidden p-2 rounded-full hover:bg-gray-100" id="mobile-menu-button">
+          <i data-feather="menu"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile menu -->
+    <div class="md:hidden hidden bg-white py-2 px-4 shadow-md" id="mobile-menu">
+      <a href="index.html" class="block py-2 text-dark hover:text-primary">Home</a>
+      <a href="index.html#gallery" class="block py-2 text-dark hover:text-primary">Gallery</a>
+      <a href="sell.html" class="block py-2 text-dark hover:text-primary">Sell Art</a>
+      <a href="index.html#about" class="block py-2 text-dark hover:text-primary">About</a>
+      <a href="index.html#contact" class="block py-2 text-dark hover:text-primary">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Sell Art Form -->
+  <section class="py-16">
+    <div class="container mx-auto px-4 max-w-4xl">
+      <div class="bg-white rounded-xl shadow-md p-8 md:p-10" data-aos="fade-up">
+        <h1 class="text-3xl font-bold text-dark mb-2">List Your Artwork</h1>
+        <p class="text-gray-600 mb-8">Fill out the form below to start selling your artwork on ArtGallery</p>
+        
+        <form id="artworkForm">
+          <!-- Artist Info -->
+          <div class="mb-10">
+            <h2 class="text-xl font-semibold text-dark mb-4 border-b pb-2">Artist Information</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label for="fullName" class="block text-gray-700 mb-2">Full Name</label>
+                <input type="text" id="fullName" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+              </div>
+              <div>
+                <label for="artistName" class="block text-gray-700 mb-2">Artist Name (Display Name)</label>
+                <input type="text" id="artistName" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+              </div>
+              <div>
+                <label for="email" class="block text-gray-700 mb-2">Email Address</label>
+                <input type="email" id="email" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+              </div>
+              <div>
+                <label for="phone" class="block text-gray-700 mb-2">Phone Number</label>
+                <input type="tel" id="phone" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+              </div>
+              <div class="md:col-span-2">
+                <label for="bio" class="block text-gray-700 mb-2">Artist Bio (Max 300 characters)</label>
+                <textarea id="bio" rows="3" maxlength="300" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+                <p class="text-sm text-gray-500 mt-1"><span id="bioCount">0</span>/300 characters</p>
+              </div>
+              <div class="md:col-span-2">
+                <label for="website" class="block text-gray-700 mb-2">Website/Portfolio Link</label>
+                <input type="url" id="website" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="https://">
+              </div>
+            </div>
+          </div>
+          
+          <!-- Artwork Details -->
+          <div class="mb-10">
+            <h2 class="text-xl font-semibold text-dark mb-4 border-b pb-2">Artwork Details</h2>
+            <div class="grid grid-cols-1 gap-6">
+              <div>
+                <label for="title" class="block text-gray-700 mb-2">Artwork Title</label>
+                <input type="text" id="title" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+              </div>
+              <div>
+                <label for="description" class="block text-gray-700 mb-2">Description</label>
+                <textarea id="description" rows="4" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required></textarea>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label for="category" class="block text-gray-700 mb-2">Category</label>
+                  <select id="category" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                    <option value="">Select a category</option>
+                    <option value="painting">Painting</option>
+                    <option value="photography">Photography</option>
+                    <option value="sculpture">Sculpture</option>
+                    <option value="digital">Digital Art</option>
+                    <option value="print">Print</option>
+                    <option value="drawing">Drawing</option>
+                    <option value="mixed">Mixed Media</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="medium" class="block text-gray-700 mb-2">Medium/Materials</label>
+                  <input type="text" id="medium" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                  <label for="year" class="block text-gray-700 mb-2">Year Created</label>
+                  <input type="number" id="year" min="1900" max="2023" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+                </div>
+                <div>
+                  <label for="dimensions" class="block text-gray-700 mb-2">Dimensions (cm)</label>
+                  <input type="text" id="dimensions" placeholder="e.g. 50 x 60" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                </div>
+                <div>
+                  <label for="weight" class="block text-gray-700 mb-2">Weight (kg)</label>
+                  <input type="number" id="weight" step="0.1" min="0" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Pricing -->
+          <div class="mb-10">
+            <h2 class="text-xl font-semibold text-dark mb-4 border-b pb-2">Pricing & Availability</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label for="price" class="block text-gray-700 mb-2">Price ($)</label>
+                <input type="number" id="price" min="0" step="1" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" required>
+              </div>
+              <div>
+                <label for="shippingCost" class="block text-gray-700 mb-2">Shipping Cost ($)</label>
+                <input type="number" id="shippingCost" min="0" step="1" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+              </div>
+              <div>
+                <label for="quantity" class="block text-gray-700 mb-2">Quantity Available</label>
+                <input type="number" id="quantity" min="1" value="1" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+              </div>
+              <div class="flex items-end">
+                <div class="flex items-center">
+                  <input type="checkbox" id="framed" class="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary">
+                  <label for="framed" class="ml-2 text-gray-700">Framed (Additional cost may apply)</label>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Upload Images -->
+          <div class="mb-10">
+            <h2 class="text-xl font-semibold text-dark mb-4 border-b pb-2">Upload Images</h2>
+            <p class="text-gray-600 mb-4">Upload high-quality images of your artwork. First image will be used as the main display image.</p>
+            
+            <div id="dropzone" class="dropzone p-8 text-center cursor-pointer mb-4">
+              <div class="flex flex-col items-center justify-center">
+                <i data-feather="upload" class="w-12 h-12 mb-4 text-primary"></i>
+                <p class="font-medium text-gray-700">Drag & drop your artwork images here</p>
+                <p class="text-sm text-gray-500 mt-1">or click to browse files</p>
+                <p class="text-xs text-gray-400 mt-2">JPG, PNG, or GIF (Max 10MB each, up to 5 images)</p>
+              </div>
+              <input type="file" id="fileInput" class="hidden" accept="image/*" multiple>
+            </div>
+            
+            <div id="previewContainer" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 hidden">
+              <div class="border rounded-lg overflow-hidden relative">
+                <img id="previewImage" class="w-full h-32 object-cover">
+                <button type="button" class="absolute top-2 right-2 bg-red-500 text-white rounded-full p-1 hover:bg-red-600">
+                  <i data-feather="x" class="w-3 h-3"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Payment Info -->
+          <div class="mb-10">
+            <h2 class="text-xl font-semibold text-dark mb-4 border-b pb-2">Payment Information</h2>
+            <p class="text-gray-600 mb-4">How would you like to receive payments?</p>
+            
+            <div class="grid grid-cols-1 gap-4">
+              <div class="flex items-center">
+                <input type="radio" id="bankTransfer" name="paymentMethod" value="bank" class="w-4 h-4 text-primary focus:ring-primary" checked>
+                <label for="bankTransfer" class="ml-2 text-gray-700">Bank Transfer</label>
+              </div>
+              <div class="flex items-center">
+                <input type="radio" id="paypal" name="paymentMethod" value="paypal" class="w-4 h-4 text-primary focus:ring-primary">
+                <label for="paypal" class="ml-2 text-gray-700">PayPal</label>
+              </div>
+              <div class="flex items-center">
+                <input type="radio" id="venmo" name="paymentMethod" value="venmo" class="w-4 h-4 text-primary focus:ring-primary">
+                <label for="venmo" class="ml-2 text-gray-700">Venmo</label>
+              </div>
+            </div>
+            
+            <div id="bankDetails" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label for="accountName" class="block text-gray-700 mb-2">Account Name</label>
+                <input type="text" id="accountName" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+              </div>
+              <div>
+                <label for="accountNumber" class="block text-gray-700 mb-2">Account Number</label>
+                <input type="text" id="accountNumber" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+              </div>
+              <div>
+                <label for="routingNumber" class="block text-gray-700 mb-2">Routing Number</label>
+                <input type="text" id="routingNumber" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+              </div>
+              <div>
+                <label for="bankName" class="block text-gray-700 mb-2">Bank Name</label>
+                <input type="text" id="bankName" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+              </div>
+            </div>
+            
+            <div id="paypalDetails" class="mt-6 hidden">
+              <label for="paypalEmail" class="block text-gray-700 mb-2">PayPal Email</label>
+              <input type="email" id="paypalEmail" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+            </div>
+            
+            <div id="venmoDetails" class="mt-6 hidden">
+              <label for="venmoUsername" class="block text-gray-700 mb-2">Venmo Username</label>
+              <input type="text" id="venmoUsername" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+            </div>
+          </div>
+          
+          <!-- Terms -->
+          <div class="mb-8">
+            <div class="flex items-start">
+              <input type="checkbox" id="terms" class="mt-1 w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary" required>
+              <label for="terms" class="ml-2 text-gray-700">I agree to the <a href="#" class="text-primary hover:underline">Terms of Service</a> and <a href="#" class="text-primary hover:underline">Commission Agreement</a>. I confirm that I am the original creator of this artwork.</label>
+            </div>
+          </div>
+          
+          <!-- Submit -->
+          <div class="flex justify-end">
+            <button type="submit" class="bg-primary text-white font-semibold px-8 py-3 rounded-full hover:bg-opacity-90 transition flex items-center">
+              <i data-feather="upload" class="w-5 h-5 mr-2"></i> Submit Artwork
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white py-12">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-xl font-bold mb-4 gradient-text">ArtGallery</h3>
+          <p class="text-gray-400">Connecting artists with art lovers worldwide. Our mission is to make art accessible to everyone.</p>
+          <div class="flex space-x-4 mt-6">
+            <a href="#" class="text-gray-400 hover:text-white transition"><i data-feather="facebook"></i></a>
+            <a href="#" class="text-gray-400 hover:text-white transition"><i data-feather="instagram"></i></a>
+            <a href="#" class="text-gray-400 hover:text-white transition"><i data-feather="twitter"></i></a>
+            <a href="#" class="text-gray-400 hover:text-white transition"><i data-feather="youtube"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-bold text-lg mb-4">Quick Links</h4>
+          <ul class="space-y-2">
+            <li><a href="index.html" class="text-gray-400 hover:text-white transition">Home</a></li>
+            <li><a href="index.html#gallery" class="text-gray-400 hover:text-white transition">Gallery</a></li>
+            <li><a href="sell.html" class="text-gray-400 hover:text-white transition">Sell Art</a></li>
+            <li><a href="index.html#about" class="text-gray-400 hover:text-white transition">About Us</a></li>
+            <li><a href="index.html#contact" class="text-gray-400 hover:text-white transition">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-lg mb-4">For Artists</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-white transition">Artist Application</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition">Commission Rates</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition">Shipping Guidelines</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition">Artist Resources</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-lg mb-4">Contact Us</h4>
+          <ul class="space-y-2">
+            <li class="flex items-start">
+              <i data-feather="mail" class="w-4 h-4 mr-2 mt-1"></i>
+              <span class="text-gray-400">contact@artgallery.com</span>
+            </li>
+            <li class="flex items-start">
+              <i data-feather="phone" class="w-4 h-4 mr-2 mt-1"></i>
+              <span class="text-gray-400">+1 (555) 123-4567</span>
+            </li>
+            <li class="flex items-start">
+              <i data-feather="map-pin" class="w-4 h-4 mr-2 mt-1"></i>
+              <span class="text-gray-400">123 Art Street, Creative City, CA 90210</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-gray-400">© 2023 ArtGallery. All rights reserved.</p>
+        <div class="flex space-x-6 mt-4 md:mt-0">
+          <a href="#" class="text-gray-400 hover:text-white transition">Privacy Policy</a>
+          <a href="#" class="text-gray-400 hover:text-white transition">Terms of Service</a>
+          <a href="#" class="text-gray-400 hover:text-white transition">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize AOS animations
+    AOS.init({
+      duration: 800,
+      easing: 'ease-in-out',
+      once: true
+    });
+
+    // Mobile menu toggle
+    document.getElementById('mobile-menu-button').addEventListener('click', function() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    });
+
+    // Replace feather icons
+    feather.replace();
+
+    // Character counter for bio
+    document.getElementById('bio').addEventListener('input', function() {
+      document.getElementById('bioCount').textContent = this.value.length;
+    });
+
+    // Payment method toggle
+    const paymentMethods = document.querySelectorAll('input[name="paymentMethod"]');
+    paymentMethods.forEach(method => {
+      method.addEventListener('change', function() {
+        document.getElementById('bankDetails').classList.add('hidden');
+        document.getElementById('paypalDetails').classList.add('hidden');
+        document.getElementById('venmoDetails').classList.add('hidden');
+        
+        if (this.value === 'bank') {
+          document.getElementById('bankDetails').classList.remove('hidden');
+        } else if (this.value === 'paypal') {
+          document.getElementById('paypalDetails').classList.remove('hidden');
+        } else if (this.value === 'venmo') {
+          document.getElementById('venmoDetails').classList.remove('hidden');
+        }
+      });
+    });
+
+    // Image upload handling
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('fileInput');
+    const previewContainer = document.getElementById('previewContainer');
+    
+    dropzone.addEventListener('click', () => fileInput.click());
+    
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('dropzone-active');
+    });
+    
+    dropzone.addEventListener('dragleave', () => {
+      dropzone.classList.remove('dropzone-active');
+    });
+    
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dropzone-active');
+      if (e.dataTransfer.files.length) {
+        fileInput.files = e.dataTransfer.files;
+        handleFiles(fileInput.files);
+      }
+    });
+    
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files.length) {
+        handleFiles(fileInput.files);
+      }
+    });
+    
+    function handleFiles(files) {
+      previewContainer.classList.remove('hidden');
+      // In a real implementation, you would process and preview the images here
+      // This is a simplified version for demonstration
+      document.getElementById('previewImage').src = URL.createObjectURL(files[0]);
+    }
+
+    // Form submission
+    document.getElementById('artworkForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      // In a real implementation, you would send the form data to your server
+      alert('Artwork submitted successfully! It will be reviewed and published soon.');
+      this.reset();
+      previewContainer.classList.add('hidden');
+    });
+  </script>
+</body>
+</html>
